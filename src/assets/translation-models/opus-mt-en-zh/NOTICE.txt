@@ -1,0 +1,4 @@
+OPUS-MT English to Chinese, Helsinki-NLP, Apache License 2.0.
+Original model: https://huggingface.co/Helsinki-NLP/opus-mt-en-zh
+ONNX quantization: https://huggingface.co/Xenova/opus-mt-en-zh/tree/046f55aec303cdee3e0318604406d4df20f1e8ea
+Timekeeper marks the existing cmn_Hans language tag as a special tokenizer token.

@@ -1,0 +1,214 @@
+@font-face {
+  font-family: Saira;
+  src: url('fonts/Saira.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f4f3eb;
+  --board: #fffef8;
+  --ink: #1b1c18;
+  --muted: #5b5f53;
+  --rule: #d6d7ca;
+  --chip: #e9eadf;
+  --signal: #f0fa32;
+  --on-signal: #171a0e;
+  --header: #1a1c17;
+  --inverse: #f7f6ec;
+  --danger: #a4271f;
+  --warning-red: #c02626;
+  --texture: #23291b0c;
+  --header-border: #ffffff25;
+  --header-muted: #c5c9bb;
+  --header-hover: #393d31;
+  --header-control: #35392f;
+  --backdrop: #10120f70;
+  --strip-pink: #d3889c;
+  --strip-green: #a9c8ad;
+  --sheet: #f1e8d1;
+  --print: #282117;
+  --paper-muted: #625640;
+  --paper-line: #86755775;
+  --paper-wash: #b38b3427;
+  --map-drafting-gold: #916b32;
+  --target: 44px;
+  --target-compact: 40px;
+  --cn: 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --cut: 9px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #1d201a;
+  --board: #252820;
+  --ink: #f0f1e6;
+  --muted: #b3b8a7;
+  --rule: #404539;
+  --chip: #33382c;
+  --danger: #ff9a86;
+  --warning-red: #ff6965;
+  --texture: #d6e1cb12;
+  --sheet: #221f1a;
+  --print: #f2e7cf;
+  --paper-muted: #c2b298;
+  --paper-line: #e3c69a4d;
+  --paper-wash: #a6804726;
+  --map-drafting-gold: #c9a569;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.55 var(--cn);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+button,
+input,
+select,
+textarea {
+  border-radius: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+:is(button, input, select, textarea):focus-visible {
+  position: relative;
+  z-index: 1;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+.warning-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.warning-message::before {
+  content: '';
+  flex: 0 0 1.35em;
+  height: 1.35em;
+  margin-top: 0.1em;
+  background: var(--warning-red);
+  mask: url('shared/warning-icon.png') center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .warning-message::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+.eyebrow,
+.number {
+  font-family: Saira, var(--cn);
+  font-variant-numeric: tabular-nums;
+}
+.eyebrow {
+  color: var(--muted);
+  font-stretch: 125%;
+  font-size: 11px;
+  font-weight: 670;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+}
+.number {
+  font-stretch: 112%;
+}
+.cut {
+  min-height: var(--target);
+  padding: 7px 15px;
+  border: 0;
+  background: var(--chip);
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+.cut:focus-visible,
+nav button:focus-visible {
+  outline-offset: -3px;
+}
+.cut:not(:disabled):is(:hover, :focus-visible),
+.signal {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+.cut.primary {
+  background: var(--ink);
+  color: var(--board);
+}
+.cut.primary:is(:hover, :focus-visible) {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+.cut.danger {
+  color: var(--danger);
+}
+.cut.danger:is(:hover, :focus-visible) {
+  background: var(--danger);
+  color: var(--board);
+}
+.icon {
+  font-family: Saira, var(--cn);
+  min-width: var(--target-compact);
+  padding: 0 10px;
+  font-size: 22px;
+}
+.hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--texture) 5px 6px);
+}
+.color-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 3px;
+  width: 81px;
+}
+.color-strip i:nth-child(1) {
+  background: var(--strip-pink);
+}
+.color-strip i:nth-child(2) {
+  background: var(--signal);
+}
+.color-strip i:nth-child(3) {
+  background: var(--strip-green);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

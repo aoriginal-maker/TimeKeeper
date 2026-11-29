@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+release-backup/
+src/assets/
+src/ui/fonts/
+playwright-report/
+test-results/
+coverage/

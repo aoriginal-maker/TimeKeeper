@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>时序</title>
+    <script src="shared/first-theme.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="mind-maps.css" />
+    <link rel="stylesheet" href="newspaper.css" />
+    <link rel="stylesheet" href="workbench.css" />
+    <script defer src="../../build/ui/dashboard.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="color-strip" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="mast-inner">
+        <div class="brand"><strong>时序</strong><span>TIMEKEEPER</span></div>
+        <nav aria-label="主导航">
+          <button data-page="overview" aria-current="page"><span>OVERVIEW</span><strong>总览</strong></button>
+          <button data-page="workbench"><span>WORKBENCH</span><strong>工作台</strong></button>
+          <button data-page="alarms"><span>ALARMS</span><strong>闹铃</strong></button>
+          <button data-page="tasks"><span>TASK LOG</span><strong>日志清单</strong></button>
+          <button data-page="calendar"><span>CALENDAR</span><strong>日历</strong></button>
+          <button data-page="mind-maps"><span>MIND MAPS</span><strong>思维导图</strong></button>
+          <button data-page="newspaper"><span>DAILY</span><strong>日报</strong></button>
+          <button data-page="accelerators"><span>BOOSTERS</span><strong>加速器</strong></button>
+        </nav>
+        <button id="settings" class="cut header-button">设置</button>
+      </div>
+    </header>
+    <main id="main">
+      <div id="content"></div>
+      <section id="workbench" aria-label="工作台" hidden></section>
+      <section id="mind-maps" aria-label="思维导图" hidden></section>
+      <section id="newspaper" aria-label="AI 日报" hidden></section>
+      <p id="message" class="warning-message" role="alert" hidden></p>
+    </main>
+    <footer>
+      <div>
+        <span id="footer-indicator" class="live-dot" aria-hidden="true"></span
+        ><span id="footer-status" role="status">提醒运行中</span>
+      </div>
+      <span>关闭窗口后继续在托盘运行</span>
+    </footer>
+
+    <dialog id="time-zone-dialog" aria-labelledby="time-zone-title">
+      <form>
+        <header class="dialog-head">
+          <div>
+            <div class="eyebrow">// TIME ZONE</div>
+            <h2 id="time-zone-title">更改系统时区</h2>
+          </div>
+          <button type="button" class="cut icon" data-close aria-label="关闭">×</button>
+        </header>
+        <div class="form-body">
+          <p>应用后，Windows 和时序将使用所选时区。</p>
+          <label
+            >搜索时区<input
+              id="time-zone-search"
+              type="search"
+              placeholder="城市、时区名或 UTC 偏移"
+              autocomplete="off"
+              disabled
+          /></label>
+          <label>可用时区<select id="time-zone-list" size="8" required disabled></select></label>
+          <small id="time-zone-list-status" role="status" hidden></small>
+          <p class="form-error warning-message" role="alert" hidden></p>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="cut" data-close>取消</button>
+          <button id="time-zone-apply" class="cut primary" type="submit" disabled>应用到 Windows</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="edit-form">
+        <header class="dialog-head">
+          <div>
+            <div class="eyebrow" id="editor-label"></div>
+            <h2 id="editor-title"></h2>
+          </div>
+          <button type="button" class="cut icon" data-close="editor" aria-label="关闭">×</button>
+        </header>
+        <div class="form-body">
+          <label
+            >名称<input id="item-title" name="title" type="text" maxlength="100" required autofocus
+          /></label>
+          <label>重复方式<select id="item-repeat" name="repeat"></select></label>
+          <div class="paired">
+            <label id="date-field"
+              >日期<input id="item-date" name="date" type="date" min="1900-01-01" max="9999-12-31"
+            /></label>
+            <label><span id="time-label">时间</span><input id="item-time" name="time" type="time" /></label>
+          </div>
+          <small id="yearly-help" hidden>按所选月日逐年提醒。2 月 29 日在非闰年改为 2 月 28 日。</small>
+          <label id="notes-field"
+            >备注 <small>选填</small
+            ><textarea id="item-notes" name="notes" maxlength="2000" rows="3"></textarea>
+          </label>
+          <p class="form-error warning-message" role="alert" hidden></p>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="cut" data-close="editor">取消</button
+          ><button class="cut primary" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="preferences" aria-labelledby="preferences-title">
+      <form id="preferences-form">
+        <header class="dialog-head">
+          <div>
+            <div class="eyebrow">// SETTINGS</div>
+            <h2 id="preferences-title">设置</h2>
+          </div>
+          <button type="button" class="cut icon" data-close="preferences" aria-label="关闭">×</button>
+        </header>
+        <div class="form-body">
+          <label class="setting-row"
+            ><span>登录 Windows 时启动<small>登录后在托盘运行，保持桌面提醒。</small></span
+            ><input type="checkbox" id="setting-startup"
+          /></label>
+          <label class="setting-row"
+            ><span>每日首次使用时提醒<small>弹出当天尚未完成的日历任务。</small></span
+            ><input type="checkbox" id="setting-daily"
+          /></label>
+          <label class="setting-row"
+            ><span>界面外观</span
+            ><select id="setting-theme">
+              <option value="light">浅色</option>
+              <option value="dark">深色</option>
+            </select></label
+          >
+          <div><button type="button" class="cut" id="preview">测试桌面提醒</button></div>
+          <p class="form-error warning-message" role="alert" hidden></p>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="cut" data-close="preferences">取消</button
+          ><button class="cut primary" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form id="confirm-form">
+        <header class="dialog-head">
+          <div>
+            <div class="eyebrow">// DELETE</div>
+            <h2 id="confirm-title">删除记录</h2>
+          </div>
+        </header>
+        <div class="form-body">
+          <p id="confirm-text" class="warning-message"></p>
+          <p class="form-error warning-message" role="alert" hidden></p>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="cut" data-close="confirm" autofocus>取消</button
+          ><button class="cut danger" type="submit">删除</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

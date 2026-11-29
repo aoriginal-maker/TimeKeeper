@@ -1,0 +1,210 @@
+#newspaper {
+  color: var(--print);
+  background: radial-gradient(ellipse at 8% 0%, var(--paper-wash), transparent 52%), var(--sheet);
+  border: 1px solid var(--paper-line);
+  padding: clamp(18px, 4vw, 44px);
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+
+.paper-mast {
+  border-top: 6px solid var(--print);
+  border-bottom: 4px double var(--print);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  padding: 18px 0;
+  gap: 12px;
+}
+
+.paper-mast p,
+.paper-date span:last-child,
+.paper-tools span {
+  color: var(--paper-muted);
+  font-size: 12px;
+}
+
+.paper-title {
+  text-align: center;
+}
+.paper-title p {
+  letter-spacing: 0.28em;
+}
+.paper-title h1 {
+  font-family: 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.paper-date,
+.paper-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.paper-date .number {
+  font-weight: 720;
+  font-size: clamp(16px, 2.6vw, 32px);
+  line-height: 1.15;
+}
+.paper-tools {
+  align-items: end;
+}
+.paper-tools button {
+  color: var(--print);
+  background: transparent;
+  border: 1px solid var(--paper-line);
+}
+.paper-message {
+  border-bottom: 1px solid var(--paper-line);
+  padding: 9px 0;
+  color: var(--paper-muted);
+}
+
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.paper-desk {
+  min-width: 0;
+  padding: 16px 19px 18px;
+  border-bottom: 1px solid var(--paper-line);
+}
+.paper-desk:nth-child(odd) {
+  padding-left: 0;
+  border-right: 1px solid var(--paper-line);
+}
+.paper-desk:nth-child(even) {
+  padding-right: 0;
+}
+.paper-desk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 55px;
+  border-bottom: 2px solid var(--print);
+  margin-bottom: 4px;
+  padding-bottom: 6px;
+}
+.paper-desk-head h2 {
+  font:
+    800 clamp(22px, 2.5vw, 34px)/1.2 Georgia,
+    'Microsoft YaHei',
+    serif;
+}
+.paper-desk-head .number,
+.paper-rank {
+  color: var(--paper-muted);
+}
+.paper-desk-head .number {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.paper-emblem {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  block-size: 36px;
+  align-self: start;
+  border: 1px solid var(--paper-line);
+  font:
+    700 13px Saira,
+    sans-serif;
+}
+.paper-empty {
+  padding: 14px 0 8px;
+  color: var(--paper-muted);
+}
+.paper-stories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.paper-stories li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px;
+  padding: 12px 0;
+}
+.paper-stories li + li {
+  border-top: 1px solid var(--paper-line);
+}
+.paper-rank {
+  font-weight: 700;
+}
+.paper-byline,
+.paper-summary {
+  color: var(--paper-muted);
+  overflow-wrap: anywhere;
+}
+.paper-byline {
+  font-size: 12px;
+}
+.paper-credit {
+  min-height: var(--target-compact);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.paper-summary {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.paper-stories h3 {
+  line-height: 1.35;
+  font-size: 19px;
+}
+.paper-stories h3 button {
+  min-height: var(--target-compact);
+  font:
+    720 1em/1.35 Georgia,
+    'Microsoft YaHei',
+    serif;
+  background: transparent;
+  border: 0;
+  padding: 1px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.paper-stories h3 button:hover,
+.paper-stories h3 button:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline-color: var(--print);
+}
+.paper-stories h3 span {
+  font-size: 0.76em;
+}
+.paper-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  justify-content: space-between;
+  padding-top: 12px;
+  color: var(--paper-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .paper-mast {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .paper-title {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+  .paper-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .paper-desk:nth-child(n) {
+    padding-inline: 0;
+    border-right: 0;
+  }
+}

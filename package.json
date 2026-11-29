@@ -1,0 +1,45 @@
+{
+  "name": "timekeeper-desktop",
+  "version": "1.0.0",
+  "description": "时序 · Windows 桌面提醒、日历与工作台",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.cjs",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "esbuild dashboard=src/ui/dashboard/dashboard.mjs popup=src/ui/reminders/popup.mjs --bundle --outdir=build/ui --format=iife --charset=utf8",
+    "prestart": "npm run build",
+    "start": "electron .",
+    "test": "node --test",
+    "coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info",
+    "lint": "eslint src scripts test e2e playwright.config.cjs eslint.config.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p jsconfig.json",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test",
+    "test:ui": "npm run build && playwright test",
+    "test:feeds": "electron scripts/smoke-feeds.cjs",
+    "models:prepare": "electron scripts/prepare-models.cjs",
+    "changelog": "node scripts/changelog.cjs",
+    "prepackage": "npm run models:prepare && npm run build",
+    "package": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "electron": "45.4.1",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.5",
+    "globals": "16.5.0",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "cheerio": "1.2.0"
+  }
+}

@@ -1,0 +1,102 @@
+.wb-layout {
+  display: grid;
+  grid-template-columns: minmax(158px, 0.72fr) minmax(0, 2.6fr) minmax(178px, 0.95fr);
+  grid-template-areas: 'agents sketch picture' 'editors editors picture';
+  gap: 12px;
+}
+.wb-agents {
+  grid-area: agents;
+}
+.wb-sketch {
+  grid-area: sketch;
+  display: flex;
+  flex-direction: column;
+}
+.wb-picture {
+  grid-area: picture;
+  display: flex;
+  flex-direction: column;
+}
+.wb-editors {
+  grid-area: editors;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.wb-editors .board-head {
+  border: none;
+}
+.wb-picture-controls {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+.wb-editor-list,
+.wb-editor {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.wb-editor-list {
+  padding: 10px 12px;
+  gap: 16px;
+}
+.wb-sketch [data-sheet] {
+  display: block;
+  width: 100%;
+  height: clamp(270px, 44vh, 540px);
+  touch-action: none;
+  cursor: crosshair;
+  background-image: radial-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.wb-sketch polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.wb-frame {
+  flex: 1;
+  position: relative;
+  min-height: 140px;
+  margin: 12px 12px 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.wb-frame img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wb-frame p {
+  text-align: center;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.wb-status {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .wb-layout {
+    grid-template-columns: 155px minmax(0, 1fr);
+    grid-template-areas: 'agents sketch' 'editors editors' 'picture picture';
+  }
+  .wb-frame {
+    min-height: 210px;
+  }
+}
+@media (max-width: 550px) {
+  .wb-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'agents' 'sketch' 'editors' 'picture';
+  }
+}
