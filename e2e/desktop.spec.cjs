@@ -45,21 +45,46 @@ testWithApp('navigation keeps two balanced rows at 710 and 550 CSS pixels', asyn
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   for (const width of [710, 550]) {
     await page.setViewportSize({ width, height: 740 });
-    const rows = await nav.getByRole('button').evaluateAll((buttons) => {
-      const counts = new Map();
+    const layout = await nav.evaluate((navigation) => {
+      const bounds = navigation.getBoundingClientRect();
+      const buttons = [...navigation.querySelectorAll('button')].map((button) =>
+        button.getBoundingClientRect(),
+      );
+      const rows = new Map();
       for (const button of buttons) {
-        const { top } = button.getBoundingClientRect();
-        counts.set(top, (counts.get(top) || 0) + 1);
+        if (!rows.has(button.top)) rows.set(button.top, []);
+        rows.get(button.top).push(button);
       }
-      return [...counts.values()];
+      const grid = [...rows.values()];
+      const fits = buttons.every(
+        (button) =>
+          button.width > 0 &&
+          button.height >= 44 &&
+          button.left >= bounds.left &&
+          button.right <= bounds.right,
+      );
+      const firstRow = grid[0];
+      const aligns = grid.every((row) =>
+        row.every(
+          (button, column) =>
+            Math.abs(button.left - firstRow[column]?.left) < 1 &&
+            Math.abs(button.width - firstRow[column]?.width) < 1,
+        ),
+      );
+      return {
+        rowSizes: grid.map((row) => row.length),
+        fits: fits && bounds.left >= 0 && bounds.right <= innerWidth,
+        aligns,
+      };
     });
-    expect(rows).toEqual([4, 4]);
-    await expect(nav).toHaveScreenshot(`navigation-${width}.png`, {
-      // Keep layout comparisons independent of optional Windows language fonts.
-      style: 'nav button > * { visibility: hidden }',
+    expect(layout, `navigation layout at ${width}px`).toEqual({
+      rowSizes: [4, 4],
+      fits: true,
+      aligns: true,
     });
   }
   await page.getByRole('button', { name: /日报/ }).click();
+  await expect(nav.locator('[data-page=newspaper]')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('heading', { name: '日报', exact: true })).toBeVisible();
   await expect(page.locator('.paper-emblem')).toHaveCount(4);
   await expect(page.locator('.paper-desk-head').first()).toHaveScreenshot('newspaper-emblem.png', {
