@@ -26,7 +26,11 @@ const testWithApp = test.extend({
     );
     fs.writeFileSync(path.join(profile, 'newspaper.json'), JSON.stringify(cache));
     const executablePath = process.env.TIMEKEEPER_TEST_EXE;
-    const args = [`--user-data-dir=${profile}`];
+    const args = [
+      '--force-device-scale-factor=1',
+      '--force-color-profile=srgb',
+      `--user-data-dir=${profile}`,
+    ];
     if (!executablePath) args.unshift('.');
     const app = await _electron.launch({ executablePath, args });
     try {
@@ -85,12 +89,47 @@ testWithApp('navigation keeps two balanced rows at 710 and 550 CSS pixels', asyn
   }
   await page.getByRole('button', { name: /日报/ }).click();
   await expect(nav.locator('[data-page=newspaper]')).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('heading', { name: '日报', exact: true })).toBeVisible();
-  await expect(page.locator('.paper-emblem')).toHaveCount(4);
-  await expect(page.locator('.paper-desk-head').first()).toHaveScreenshot('newspaper-emblem.png', {
-    style: '.paper-desk-head :is(h2,.number) { visibility: hidden }',
-  });
 });
+
+testWithApp(
+  'newspaper emblems fit narrow headers and match the visual baseline',
+  async ({ desktop: { page } }) => {
+    await page.setViewportSize({ width: 550, height: 740 });
+    await page.locator('[data-page=newspaper]').click();
+    await expect(page.getByRole('heading', { name: '日报', exact: true })).toBeVisible();
+    const emblems = page.locator('.paper-emblem');
+    await expect(emblems).toHaveText(['AI', 'GPT', 'CL', 'GM']);
+    const layout = await page.locator('.paper-desk-head').evaluateAll((headers) =>
+      headers.map((header) => {
+        const bounds = header.getBoundingClientRect();
+        const title = header.querySelector('h2').getBoundingClientRect();
+        const count = header.querySelector('.number').getBoundingClientRect();
+        const emblem = header.querySelector('.paper-emblem').getBoundingClientRect();
+        return (
+          emblem.width === 40 &&
+          emblem.height === 36 &&
+          title.right <= count.left &&
+          count.right <= emblem.left &&
+          emblem.right <= bounds.right &&
+          emblem.bottom <= bounds.bottom
+        );
+      }),
+    );
+    expect(layout).toEqual([true, true, true, true]);
+    const emblem = emblems.first();
+    // Inline CSSOM properties work under the app's CSP and avoid fractional crop coordinates.
+    await emblem.evaluate((badge) => {
+      Object.assign(badge.style, {
+        position: 'fixed',
+        inset: '16px auto auto 16px',
+        inlineSize: '40px',
+        background: 'var(--sheet)',
+      });
+    });
+    expect(await emblem.boundingBox()).toEqual({ x: 16, y: 16, width: 40, height: 36 });
+    await expect(emblem).toHaveScreenshot('newspaper-emblem.png');
+  },
+);
 
 testWithApp(
   'shortcut panels start empty and persist local entries independently',
